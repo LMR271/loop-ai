@@ -61,7 +61,7 @@ class AnalyzeControllerTest < ActionDispatch::IntegrationTest
 
     get analyze_path(loop_record.slug)
 
-    values = css_select(".analysis-stat-row dd").map(&:text)
+    values = css_select(".analysis-stat-tile__value").map(&:text)
     assert_equal ["2", "1", "0"], values[0..2]
     assert_match(/Positive/, values[3])
   end
